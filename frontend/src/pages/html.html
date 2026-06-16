@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatify AI - Workspace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Smooth Scrollbar for Premium UI Feel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-indigo-900 via-purple-800 to-pink-600 h-full w-full overflow-hidden select-none m-0 p-0 flex items-center justify-center md:p-4">
+
+    <!-- MAIN DASHBOARD CONTAINER (Glassmorphic Window) -->
+    <div class="w-full h-full md:max-w-7xl md:h-[90vh] bg-white/10 backdrop-blur-xl border border-white/20 md:rounded-3xl shadow-2xl flex overflow-hidden relative z-10">
+        
+        <!-- ================= SIDEBAR (300px) ================= -->
+        <!-- Responsive note: Sidebar is hidden on small mobile screens by default, visible on md upwards -->
+        <aside class="hidden md:flex flex-col w-[300px] border-r border-white/10 bg-white/5 flex-shrink-0 h-full">
+            
+            <!-- Sidebar Header -->
+            <div class="p-5 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-comments text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-wide">Chatify <span class="text-pink-400">AI</span></span>
+                </div>
+                <!-- Current User Avatar -->
+                <div class="relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="My Profile" class="w-9 h-9 rounded-full border border-white/40 object-cover">
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border-2 border-indigo-900 rounded-full"></span>
+                </div>
+            </div>
+
+            <!-- Search Bar Inside Sidebar -->
+            <div class="px-4 pt-4 pb-2">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-purple-200/50 text-sm"></i>
+                    <input 
+                        type="text" 
+                        placeholder="Search conversations..." 
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl py-2.5 pl-11 pr-4 text-sm text-white placeholder-purple-200/40 outline-none focus:bg-white/10 focus:border-pink-500/30 transition-all duration-200"
+                    >
+                </div>
+            </div>
+
+            <!-- Conversation List (Scrollable Area) -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1 py-2">
+                
+                <!-- Active Conversation Item -->
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/10 border border-white/10 cursor-pointer transition-all">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="AI Assistant" class="w-11 h-11 rounded-full border border-white/20 object-cover">
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-purple-800 rounded-full"></span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h3 class="text-sm font-semibold text-white truncate">Sarah Jenkins (AI)</h3>
+                            <p class="text-xs text-pink-300 font-medium truncate">Is typing...</p>
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <span class="text-[10px] text-purple-200/60 block mb-1">14:32</span>
+                        <span class="inline-block w-2 h-2 rounded-full bg-pink-500"></span>
+                    </div>
+                </div>
+
+                <!-- Inactive Conversation Item 1 -->
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-white/5 cursor-pointer transition-all group">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="User" class="w-11 h-11 rounded-full border border-white/10 object-cover">
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-purple-800 rounded-full"></span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h3 class="text-sm font-medium text-white group-hover:text-pink-300 transition truncate">Alex Rivera</h3>
+                            <p class="text-xs text-purple-200/60 truncate">Let's hop on a voice call later tonight!</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-purple-200/40 flex-shrink-0 align-top self-start mt-1">Yesterday</span>
+                </div>
+
+                <!-- Inactive Conversation Item 2 (Offline User) -->
+                <div class="flex items-center justify-between p-3 rounded-2xl hover:bg-white/5 cursor-pointer transition-all group">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="User" class="w-11 h-11 rounded-full border border-white/10 object-cover filter grayscale-[30%]">
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-gray-500 border-2 border-purple-800 rounded-full"></span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h3 class="text-sm font-medium text-white group-hover:text-pink-300 transition truncate">David Kim</h3>
+                            <p class="text-xs text-purple-200/60 truncate">Sent a file attachment.</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-purple-200/40 flex-shrink-0 align-top self-start mt-1">May 28</span>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Bottom Profile / Logout -->
+            <div class="p-4 border-t border-white/10 bg-black/10">
+                <button class="w-full flex items-center justify-center space-x-2 py-2.5 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-purple-200 hover:text-red-200 font-medium text-sm rounded-xl transition-all duration-200">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ================= CHAT AREA (Remaining Width) ================= -->
+        <main class="flex-1 flex flex-col h-full bg-white/5 backdrop-blur-sm">
+            
+            <!-- Chat Header Area -->
+            <header class="p-4 border-b border-white/10 flex items-center justify-between bg-black/5">
+                <div class="flex items-center space-x-3">
+                    <!-- Responsive Mobile back btn to reveal menu (Statically hidden on desktop) -->
+                    <button class="md:hidden text-white mr-1 hover:text-pink-400">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    <!-- Partner Active Avatar Info -->
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Sarah" class="w-10 h-10 rounded-full border border-white/20 object-cover">
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border-2 border-purple-900 rounded-full"></span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Sarah Jenkins</h2>
+                        <span class="text-[11px] text-green-300 font-light flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-green-400 mr-1.5 animate-pulse"></span>Active Now</span>
+                    </div>
+                </div>
+                
+                <!-- Right Side Action Controls -->
+                <div class="flex items-center space-x-1.5">
+                    <button class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-white transition flex items-center justify-center border border-white/5">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </button>
+                    <button class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-white transition flex items-center justify-center border border-white/5">
+                        <i class="fa-solid fa-video text-sm"></i>
+                    </button>
+                    <button class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-white transition flex items-center justify-center border border-white/5">
+                        <i class="fa-solid fa-circle-info text-sm"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Message Thread Grid (Scrollable) -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-6">
+                
+                <!-- System/Time Stamp Divider -->
+                <div class="flex items-center justify-center">
+                    <span class="text-[11px] font-medium tracking-wide bg-white/5 border border-white/10 rounded-full px-3 py-1 text-purple-200/60 uppercase">Today</span>
+                </div>
+
+                <!-- LEFT MESSAGE (Received from counterpart) -->
+                <div class="flex items-end space-x-2.5 max-w-[85%] md:max-w-[70%]">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Sarah" class="w-7 h-7 rounded-full object-cover border border-white/20 mb-1 flex-shrink-0">
+                    <div>
+                        <div class="bg-white text-slate-800 text-sm px-4 py-3 rounded-2xl rounded-bl-sm shadow-md leading-relaxed font-normal">
+                            Hey! I've analyzed your initial app wireframes. The Glassmorphism design concept looks exceptionally clean and modern. 🤍
+                        </div>
+                        <span class="text-[10px] text-purple-200/50 block mt-1 ml-1">14:28</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT MESSAGE (Sent from logged user) -->
+                <div class="flex items-end space-x-2.5 max-w-[85%] md:max-w-[70%] ml-auto justify-end">
+                    <div class="text-right">
+                        <div class="bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm px-4 py-3 rounded-2xl rounded-br-sm shadow-md shadow-purple-900/20 text-left leading-relaxed">
+                            That's amazing to hear! Do you think we should use heavier backdrop blurs or keep it lightweight for responsiveness?
+                        </div>
+                        <span class="text-[10px] text-purple-200/50 block mt-1 mr-1">14:30</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Me" class="w-7 h-7 rounded-full object-cover border border-white/20 mb-1 flex-shrink-0">
+                </div>
+
+                <!-- LEFT MESSAGE (Received from counterpart) -->
+                <div class="flex items-end space-x-2.5 max-w-[85%] md:max-w-[70%]">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Sarah" class="w-7 h-7 rounded-full object-cover border border-white/20 mb-1 flex-shrink-0">
+                    <div>
+                        <div class="bg-white text-slate-800 text-sm px-4 py-3 rounded-2xl rounded-bl-sm shadow-md leading-relaxed">
+                            Keep it around `backdrop-blur-xl`. It matches the depth nicely without draining mobile system performance. I am drafting up a small layout tweak right now!
+                        </div>
+                        <span class="text-[10px] text-purple-200/50 block mt-1 ml-1">14:32</span>
+                    </div>
+                </div>
+
+                <!-- STATIC TYPING INDICATOR EFFECT BELOW -->
+                <div class="flex items-center space-x-2 text-purple-200/70 text-xs ml-10 animate-pulse">
+                    <div class="flex space-x-1 items-center bg-white/5 px-3 py-2 rounded-xl border border-white/5">
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                        <span class="ml-1 text-purple-200/60 font-light">Sarah is typing...</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chat Bottom Input Core Field -->
+            <footer class="p-4 border-t border-white/10 bg-black/5 relative">
+                <form class="flex items-center space-x-2.5" onsubmit="event.preventDefault();">
+                    
+                    <!-- Utility attachment action buttons inside input wrapper -->
+                    <div class="flex items-center space-x-1">
+                        <button type="button" class="w-9 h-9 rounded-xl hover:bg-white/10 text-purple-200 transition flex items-center justify-center">
+                            <i class="fa-solid fa-circle-plus text-base"></i>
+                        </button>
+                        <button type="button" class="w-9 h-9 rounded-xl hover:bg-white/10 text-purple-200 transition flex items-center justify-center">
+                            <i class="fa-regular fa-image text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Core text input block with inner emoji picker placeholder -->
+                    <div class="relative flex-1">
+                        <input 
+                            type="text" 
+                            placeholder="Type a smart message..." 
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl py-3 pl-4 pr-12 text-sm text-white placeholder-purple-200/40 outline-none focus:bg-white/10 focus:border-pink-500/40 focus:ring-2 focus:ring-pink-500/10 transition-all duration-200"
+                        >
+                        <button type="button" class="absolute right-4 top-3 text-purple-200/50 hover:text-pink-400 transition">
+                            <i class="fa-regular fa-face-smile text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Prominent Send Message Button -->
+                    <button type="submit" class="w-11 h-11 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-md shadow-pink-500/20 transform hover:scale-105 active:scale-100 rounded-2xl flex items-center justify-center transition-all duration-150 flex-shrink-0">
+                        <i class="fa-solid fa-paper-plane text-sm ml-0.5"></i>
+                    </button>
+                </form>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
